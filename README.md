@@ -33,6 +33,6 @@ The codes are printed on paper, so the name of this repository and the addresses
 
 People recorded many of them for Shtooka and Lingua Libre, two projects that collect the sound of words for anyone to use. The `credits/` page names the voice, the source and the license of every clip. The clips were cut to the word and brought to the same loudness, and they keep the license of the original.
 
-Where nobody has recorded a word, a computer voice reads it, Supertonic 3 by Supertone. The lists mark those words with a small dotted ring.
+A computer voice, Supertonic 3 by Supertone, reads the other words. The lists mark them with a small dotted ring.
 
 The pictures come from the Noto Emoji font, and the type is Alegreya, Alegreya Sans, Andika and Scheherazade New. All of them are under the Open Font License.
