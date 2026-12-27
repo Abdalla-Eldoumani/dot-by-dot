@@ -52,13 +52,20 @@ function voice(src) {
   hush();
   return new Promise(done => {
     const end = ok => { audio.onended = audio.onerror = null; hush = () => {}; done(ok); };
+    const start = from => {
+      audio.src = from;
+      audio.preservesPitch = true;
+      audio.defaultPlaybackRate = audio.playbackRate = slow ? 0.7 : 1;
+      audio.play().catch(e => { if (e.name === 'NotAllowedError') end(false); }); // no tap yet: the game has a button for that
+    };
     hush = () => { audio.pause(); end(false); };
     audio.onended = () => end(true);
-    audio.onerror = () => { $('.who').textContent = 'The sound did not load. Check the connection and tap again.'; end(false); };
-    audio.src = copies.get(src) || src;
-    audio.preservesPitch = true;
-    audio.defaultPlaybackRate = audio.playbackRate = slow ? 0.7 : 1;
-    audio.play().catch(e => { if (e.name === 'NotAllowedError') end(false); }); // no tap yet: the game has a button for that
+    audio.onerror = () => {
+      if (copies.delete(src)) return start(src); // the copy did not play, so take the file itself
+      $('.who').textContent = 'The sound did not load. Check the connection and tap again.';
+      end(false);
+    };
+    start(copies.get(src) || src);
   });
 }
 async function fetchAhead(list) {
@@ -69,7 +76,7 @@ async function fetchAhead(list) {
       const src = left.shift();
       try {
         const r = await fetch(src);
-        if (r.ok) copies.set(src, URL.createObjectURL(await r.blob()));
+        if (r.ok) copies.set(src, URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: 'audio/mpeg' })));
       } catch { return; }
     }
   }));
