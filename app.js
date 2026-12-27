@@ -686,7 +686,9 @@ if (lessons.length) {
     voice(base + 'clips/' + sample);
     const again = art.cloneNode(true); again.onclick = art.onclick; $('.cover .art').replaceWith(again);
   };
-  const fetchPen = () => fetch(base + 'pen.json').then(r => r.json()).then(d => { pens = d; board.again(); }).catch(() => setTimeout(fetchPen, 4000));
+  // The page asked for the pen's lines before this script came. Ask again only if that failed.
+  const fetchPen = () => (window.penData || fetch(base + 'pen.json')).then(r => r.json()).then(d => { pens = d; board.again(); })
+    .catch(() => { window.penData = null; setTimeout(fetchPen, 4000); });
   fetchPen();
   addEventListener('hashchange', () => {
     if (!document.startViewTransition || calm.matches) return route();
